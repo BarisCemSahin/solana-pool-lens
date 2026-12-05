@@ -1,0 +1,995 @@
+{
+  "network": "solana",
+  "source": "GeckoTerminal by CoinGecko",
+  "tokens": [
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "observedAt": "2026-12-04T21:11:52.691Z",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools?page=1",
+      "records": [
+        {
+          "attributes": {
+            "address": "G2h61aaxmS1QYGaR25BXDh8d9NHjfnE2Yh6WYTvZGXpP",
+            "name": "MONERO / USDC",
+            "reserve_in_usd": "8157702284.3966",
+            "pool_created_at": "2026-12-01T16:07:24Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_7cEoiY6aCqwPgP9ccnaC8L6DvKHJYEyg2g4E7XhdEdHz",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+            "name": "SOL / USDC",
+            "reserve_in_usd": "15644592.6726",
+            "pool_created_at": "2026-05-01T00:00:06Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_So11111111111111111111111111111111111111112",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "orca",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "BeWHtvwzbMCHErXCnt6nVfpA27w6bwXE42CWPxEDd74x",
+            "name": "MONERO / USDC",
+            "reserve_in_usd": "1040686793.0499",
+            "pool_created_at": "2026-12-03T00:52:25Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_GmAdQwi8y4q3puTsLFfU42BoTUCXxujuErwSJpknKxs5",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "4xgvoc9bQv6L5o8pJMLWMkuDen5iMCdVktwrFCgkEcv",
+            "name": "BTW / USDC",
+            "reserve_in_usd": "2271495045.5253",
+            "pool_created_at": "2026-12-01T16:10:36Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_CR51KvtyUWnvarjgBjmMSshqEUuEdCixUBw7m7r6VQca",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "5EGQWVQjBDKChsKwtyhZ2ZMhC8TxB2NApxGuk3DSxTWP",
+            "name": "STELLAR / USDC",
+            "reserve_in_usd": "1140015705.8744",
+            "pool_created_at": "2026-12-03T09:21:33Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_4QBvbkEf7i2A8929PzJmLK4umr1jAzCgwC8WW1h3xXLM",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "7A1oEJnZeVX1RSBuq5TePjsywmbniJoniwtt7jFawfVM",
+            "name": "STELLAR / USDC",
+            "reserve_in_usd": "1341541679.4682",
+            "pool_created_at": "2026-11-23T17:02:00Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_7bNRkqwEM7wozoQRxRQtR21gxQLCxREHZwSjiwR2ox2b",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "4DChNbNDX8UNh3xmUgYs7k1vfSjMkcKhN1FfkkahUBqQ",
+            "name": "Ritual / USDC",
+            "reserve_in_usd": "2158572658.833",
+            "pool_created_at": "2026-12-03T09:25:11Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_7zmvPpAutQqh7Cq7RQ9iE9ZqWHDFiTJLaqJdGGCzRkSa",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "HJF6X1ep2QGh9jXsidAJssAs6CmxxzRyqJDu1LPHxvmG",
+            "name": "HYPE / USDC",
+            "reserve_in_usd": "1472977195.1712",
+            "pool_created_at": "2026-12-01T05:35:29Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_HBcEPw24UbiJ6qsFDLsFfUDVq7TyoYurhpZRXZKAEFAL",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "FiHMQs3yYxL4eXXveHm94J5YFMSembKZQXfXPbk9B8jH",
+            "name": "TRC20-USDT / USDC",
+            "reserve_in_usd": "1010455806.5273",
+            "pool_created_at": "2026-12-03T14:46:01Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_5fyacM7DQbNE48VCYKmH8y59xH1REVrZ9kEj5uyJsEcC",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "3ypAm9uHJbDqBBmGRG34nBrJxQCmwTrRdMsNLNqTaVxt",
+            "name": "STELLAR / USDC",
+            "reserve_in_usd": "1185369095.6966",
+            "pool_created_at": "2026-12-04T02:07:35Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_CiMZVXyYQwsUE3MpaquAAx4L29rYqX6QC8z3rLRtWXLM",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "8EA4X4qBCZQWs7iei1BkfEcRRTZizkR8YpkpqLaBLM4X",
+            "name": "TAO / USDC",
+            "reserve_in_usd": "5098767517.0897",
+            "pool_created_at": "2026-06-18T10:48:00Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_AcAmkPV1piWjt4MQZGLUSZ8eyfngcUjpMEbGXe4k2zMr",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack",
+            "name": "Solana / USDC",
+            "reserve_in_usd": "1571966348.6658",
+            "pool_created_at": "2026-11-23T16:54:50Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_6Dyz9eEBoQaXMcU3SNhAva1rZ1EsfjADsaYJFMGnK52G",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "7QDQPV3rKZxVCL9H3w7bpHkSsUFssWRAYHqPpoY11BH",
+            "name": "TAO / USDC",
+            "reserve_in_usd": "4451590669.1081",
+            "pool_created_at": "2026-07-11T14:13:10Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_CYjwXHjBpYU34yD7LSyAcYLdRpypWTHyBUKE6kxUvoLm",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "CaWw5KT1jvMfZtRYbTTcfZsuJ8qVVH5wrN57YB4CTuL9",
+            "name": "QNT / USDC",
+            "reserve_in_usd": "4251988748.7534",
+            "pool_created_at": "2026-11-05T08:22:05Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_ByycyPZ928EN7vuFAfPN8kjWiP1kwY8yj9dyo7sNMLYF",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "HSMUvHoMmNYVXdho1iQUZQkw5GfAqCcrxvW2jUZHAvsy",
+            "name": "MRVLX / USDC",
+            "reserve_in_usd": "4248631892.12",
+            "pool_created_at": "2026-05-29T10:39:34Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_3mFtp8EqhXpKohNFzH9s2CmoYSFwrboDmso54MA8wRju",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "GxqrF78HK7QGq5gdEFhfDb878dakbKWDMy8eDcXaBPTt",
+            "name": "TAO / USDC",
+            "reserve_in_usd": "3986535468.6123",
+            "pool_created_at": "2026-11-19T05:22:16Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_6MYABnkKB3eoWfmFmG5yHJG43Wa6jF6N7abNzM8RXfyh",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "9ZDtC9GdooHvLcYa5CX3f65vHHAqMzVU7KujC5R6rEef",
+            "name": "XLM / USDC",
+            "reserve_in_usd": "1246249765.885",
+            "pool_created_at": "2026-11-24T15:47:27Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_wLwMfPp1qVKYX5hHhqR7Hhc86bu1NNprUmF5EhMf3Gp",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "CVsAheXZTmTQj8mWxvUrtbXP4dGQQy7BmBB1s1M8zEnC",
+            "name": "ABRCOIN / USDC",
+            "reserve_in_usd": "1339372797.3003",
+            "pool_created_at": "2026-12-03T09:08:56Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_21BQVuYrjk18P8dLUMsRcoKe6wzg2RAzLktBfA6r9ABr",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "3ZRXShKgogqoTkE94Gi3bcKkBjigQiBVphyeGqWjBPew",
+            "name": "EUL / USDC",
+            "reserve_in_usd": "1318392724.4666",
+            "pool_created_at": "2026-11-30T16:23:09Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_85WuFgePif5sg6VEb9KtXFkqSyngt3mWDaRF9CwWSSkL",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        },
+        {
+          "attributes": {
+            "address": "HvzTEDdF3G2hP8FD43VurfRR69D8uQsgzPLPyWb7APah",
+            "name": "GRAM / USDC",
+            "reserve_in_usd": "933465455.3135",
+            "pool_created_at": "2026-12-03T11:42:01Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_AyZR53e9RHsWfnwwBP5LWDJzKo9dYyxGJhRwUnH3gram",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "raydium-clmm",
+                "type": "dex"
+              }
+            }
+          }
+        }
+      ],
+      "comparison": {
+        "url": "https://api.dexscreener.com/latest/dex/pairs/solana/G2h61aaxmS1QYGaR25BXDh8d9NHjfnE2Yh6WYTvZGXpP,8EA4X4qBCZQWs7iei1BkfEcRRTZizkR8YpkpqLaBLM4X,7QDQPV3rKZxVCL9H3w7bpHkSsUFssWRAYHqPpoY11BH,CaWw5KT1jvMfZtRYbTTcfZsuJ8qVVH5wrN57YB4CTuL9,HSMUvHoMmNYVXdho1iQUZQkw5GfAqCcrxvW2jUZHAvsy,GxqrF78HK7QGq5gdEFhfDb878dakbKWDMy8eDcXaBPTt,4xgvoc9bQv6L5o8pJMLWMkuDen5iMCdVktwrFCgkEcv,4DChNbNDX8UNh3xmUgYs7k1vfSjMkcKhN1FfkkahUBqQ,35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack,HJF6X1ep2QGh9jXsidAJssAs6CmxxzRyqJDu1LPHxvmG,7A1oEJnZeVX1RSBuq5TePjsywmbniJoniwtt7jFawfVM,CVsAheXZTmTQj8mWxvUrtbXP4dGQQy7BmBB1s1M8zEnC,3ZRXShKgogqoTkE94Gi3bcKkBjigQiBVphyeGqWjBPew,9ZDtC9GdooHvLcYa5CX3f65vHHAqMzVU7KujC5R6rEef,3ypAm9uHJbDqBBmGRG34nBrJxQCmwTrRdMsNLNqTaVxt,5EGQWVQjBDKChsKwtyhZ2ZMhC8TxB2NApxGuk3DSxTWP,BeWHtvwzbMCHErXCnt6nVfpA27w6bwXE42CWPxEDd74x,FiHMQs3yYxL4eXXveHm94J5YFMSembKZQXfXPbk9B8jH,HvzTEDdF3G2hP8FD43VurfRR69D8uQsgzPLPyWb7APah,Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+        "observedAt": "2026-12-04T21:11:52.983Z",
+        "records": [
+          {
+            "chainId": "solana",
+            "pairAddress": "G2h61aaxmS1QYGaR25BXDh8d9NHjfnE2Yh6WYTvZGXpP",
+            "baseToken": {
+              "address": "7cEoiY6aCqwPgP9ccnaC8L6DvKHJYEyg2g4E7XhdEdHz",
+              "name": "XMR",
+              "symbol": "MONERO"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20999513,
+              "quote": 119.5749,
+              "usd": 8076401324.13
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "8EA4X4qBCZQWs7iei1BkfEcRRTZizkR8YpkpqLaBLM4X",
+            "baseToken": {
+              "address": "AcAmkPV1piWjt4MQZGLUSZ8eyfngcUjpMEbGXe4k2zMr",
+              "name": "TAO",
+              "symbol": "TAO"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20998995,
+              "quote": 18.6398,
+              "usd": 5020580120.22
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "7QDQPV3rKZxVCL9H3w7bpHkSsUFssWRAYHqPpoY11BH",
+            "baseToken": {
+              "address": "CYjwXHjBpYU34yD7LSyAcYLdRpypWTHyBUKE6kxUvoLm",
+              "name": "TAO",
+              "symbol": "TAO"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20998998,
+              "quote": 23.288,
+              "usd": 4466260430.12
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "CaWw5KT1jvMfZtRYbTTcfZsuJ8qVVH5wrN57YB4CTuL9",
+            "baseToken": {
+              "address": "ByycyPZ928EN7vuFAfPN8kjWiP1kwY8yj9dyo7sNMLYF",
+              "name": "Quant",
+              "symbol": "QNT"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20998662,
+              "quote": 17.486,
+              "usd": 4334633049.72
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "HSMUvHoMmNYVXdho1iQUZQkw5GfAqCcrxvW2jUZHAvsy",
+            "baseToken": {
+              "address": "3mFtp8EqhXpKohNFzH9s2CmoYSFwrboDmso54MA8wRju",
+              "name": "MRVLX",
+              "symbol": "MRVLX"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20999108,
+              "quote": 23.4119,
+              "usd": 4224747633.79
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "GxqrF78HK7QGq5gdEFhfDb878dakbKWDMy8eDcXaBPTt",
+            "baseToken": {
+              "address": "6MYABnkKB3eoWfmFmG5yHJG43Wa6jF6N7abNzM8RXfyh",
+              "name": "Bittensor",
+              "symbol": "TAO"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20998350,
+              "quote": 8052.5516,
+              "usd": 4078902046.36
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "4xgvoc9bQv6L5o8pJMLWMkuDen5iMCdVktwrFCgkEcv",
+            "baseToken": {
+              "address": "CR51KvtyUWnvarjgBjmMSshqEUuEdCixUBw7m7r6VQca",
+              "name": "Bitway",
+              "symbol": "BTW"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 999906692,
+              "quote": 8107.2619,
+              "usd": 2249866886.7
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "4DChNbNDX8UNh3xmUgYs7k1vfSjMkcKhN1FfkkahUBqQ",
+            "baseToken": {
+              "address": "7zmvPpAutQqh7Cq7RQ9iE9ZqWHDFiTJLaqJdGGCzRkSa",
+              "name": "RITUAL",
+              "symbol": "Ritual"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9994955298,
+              "quote": 10092,
+              "usd": 2238620469.14
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "35aFe6FhR7CnbLJE5ma8c93YJ2pkrURCTYv2GvVTAack",
+            "baseToken": {
+              "address": "6Dyz9eEBoQaXMcU3SNhAva1rZ1EsfjADsaYJFMGnK52G",
+              "name": "SOL",
+              "symbol": "Solana"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20997768,
+              "quote": 8234.911,
+              "usd": 1558700857.83
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "HJF6X1ep2QGh9jXsidAJssAs6CmxxzRyqJDu1LPHxvmG",
+            "baseToken": {
+              "address": "HBcEPw24UbiJ6qsFDLsFfUDVq7TyoYurhpZRXZKAEFAL",
+              "name": "Hyperliquid",
+              "symbol": "HYPE"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 20997161,
+              "quote": 8106.3516,
+              "usd": 1457652942.82
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "7A1oEJnZeVX1RSBuq5TePjsywmbniJoniwtt7jFawfVM",
+            "baseToken": {
+              "address": "7bNRkqwEM7wozoQRxRQtR21gxQLCxREHZwSjiwR2ox2b",
+              "name": "XLM",
+              "symbol": "STELLAR"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9998108326,
+              "quote": 50315,
+              "usd": 1329826432.25
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "CVsAheXZTmTQj8mWxvUrtbXP4dGQQy7BmBB1s1M8zEnC",
+            "baseToken": {
+              "address": "21BQVuYrjk18P8dLUMsRcoKe6wzg2RAzLktBfA6r9ABr",
+              "name": "American Bitcoin Reserve",
+              "symbol": "ABRCOIN"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9994890021,
+              "quote": 15083,
+              "usd": 1359048506.91
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "3ZRXShKgogqoTkE94Gi3bcKkBjigQiBVphyeGqWjBPew",
+            "baseToken": {
+              "address": "85WuFgePif5sg6VEb9KtXFkqSyngt3mWDaRF9CwWSSkL",
+              "name": "Euler",
+              "symbol": "EUL"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 999882446,
+              "quote": 7079.53,
+              "usd": 1299886228.6
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "9ZDtC9GdooHvLcYa5CX3f65vHHAqMzVU7KujC5R6rEef",
+            "baseToken": {
+              "address": "wLwMfPp1qVKYX5hHhqR7Hhc86bu1NNprUmF5EhMf3Gp",
+              "name": "STELLAR",
+              "symbol": "XLM"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9998282457,
+              "quote": 10289,
+              "usd": 1234824965.58
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "3ypAm9uHJbDqBBmGRG34nBrJxQCmwTrRdMsNLNqTaVxt",
+            "baseToken": {
+              "address": "CiMZVXyYQwsUE3MpaquAAx4L29rYqX6QC8z3rLRtWXLM",
+              "name": "XLM",
+              "symbol": "STELLAR"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9994915082,
+              "quote": 10038,
+              "usd": 1172211568.65
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "5EGQWVQjBDKChsKwtyhZ2ZMhC8TxB2NApxGuk3DSxTWP",
+            "baseToken": {
+              "address": "4QBvbkEf7i2A8929PzJmLK4umr1jAzCgwC8WW1h3xXLM",
+              "name": "XLM",
+              "symbol": "STELLAR"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 9994695344,
+              "quote": 35248,
+              "usd": 1151301640.86
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "BeWHtvwzbMCHErXCnt6nVfpA27w6bwXE42CWPxEDd74x",
+            "baseToken": {
+              "address": "GmAdQwi8y4q3puTsLFfU42BoTUCXxujuErwSJpknKxs5",
+              "name": "XMR",
+              "symbol": "MONERO"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 2699867,
+              "quote": 50494,
+              "usd": 1024598731.29
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "FiHMQs3yYxL4eXXveHm94J5YFMSembKZQXfXPbk9B8jH",
+            "baseToken": {
+              "address": "5fyacM7DQbNE48VCYKmH8y59xH1REVrZ9kEj5uyJsEcC",
+              "name": "TRC20-USDT",
+              "symbol": "TRC20-USDT"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 999801258,
+              "quote": 8089.2084,
+              "usd": 1000112263.68
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "HvzTEDdF3G2hP8FD43VurfRR69D8uQsgzPLPyWb7APah",
+            "baseToken": {
+              "address": "AyZR53e9RHsWfnwwBP5LWDJzKo9dYyxGJhRwUnH3gram",
+              "name": "Gram",
+              "symbol": "GRAM"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 999409274,
+              "quote": 84083,
+              "usd": 924968637.71
+            }
+          },
+          {
+            "chainId": "solana",
+            "pairAddress": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+            "baseToken": {
+              "address": "So11111111111111111111111111111111111111112",
+              "name": "Wrapped SOL",
+              "symbol": "SOL"
+            },
+            "quoteToken": {
+              "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+              "name": "USD Coin",
+              "symbol": "USDC"
+            },
+            "liquidity": {
+              "base": 232097,
+              "quote": 1320907,
+              "usd": 15613723.57
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mint": "Ev1vGQZDg2btoBs97BZTbLVAtZbnyVyoRZfw5X7fpump",
+      "observedAt": "2026-12-04T21:11:53.326Z",
+      "url": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/Ev1vGQZDg2btoBs97BZTbLVAtZbnyVyoRZfw5X7fpump/pools?page=1",
+      "records": [
+        {
+          "attributes": {
+            "address": "3n4RRA9jZyy9AXDGHEwsZmNbUGshGiUV7oDUPxNYkko3",
+            "name": "INUX / SOL",
+            "reserve_in_usd": "1003.0203",
+            "pool_created_at": "2026-12-04T20:43:04Z"
+          },
+          "relationships": {
+            "base_token": {
+              "data": {
+                "id": "solana_Ev1vGQZDg2btoBs97BZTbLVAtZbnyVyoRZfw5X7fpump",
+                "type": "token"
+              }
+            },
+            "quote_token": {
+              "data": {
+                "id": "solana_So11111111111111111111111111111111111111112",
+                "type": "token"
+              }
+            },
+            "dex": {
+              "data": {
+                "id": "pump-fun",
+                "type": "dex"
+              }
+            }
+          }
+        }
+      ],
+      "comparison": null
+    }
+  ]
+}

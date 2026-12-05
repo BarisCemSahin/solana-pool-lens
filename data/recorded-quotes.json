@@ -1,0 +1,52 @@
+{
+  "venues": [
+    {
+      "pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "inputMint": "So11111111111111111111111111111111111111112",
+      "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "price": "55.337730583040335096827280208",
+      "inputAt": "2026-12-05T09:11:37.535Z",
+      "cases": [
+        {
+          "usd": 100,
+          "inputAmount": "1.807085309",
+          "usdc": "103.241619",
+          "slot": 477721797,
+          "quotedAt": "2026-12-05T09:11:37.703Z"
+        },
+        {
+          "usd": 1000,
+          "inputAmount": "18.070853095",
+          "usdc": "1032.394423",
+          "slot": 477721797,
+          "quotedAt": "2026-12-05T09:11:37.690Z"
+        }
+      ],
+      "venue": "SOL / USDC · Orca Whirlpool"
+    },
+    {
+      "pool": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+      "inputMint": "So11111111111111111111111111111111111111112",
+      "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "price": "55.337730583040335096827280208",
+      "inputAt": "2026-12-05T09:11:37.540Z",
+      "cases": [
+        {
+          "usd": 100,
+          "inputAmount": "1.807085309",
+          "usdc": "103.146889",
+          "slot": 477721797,
+          "quotedAt": "2026-12-05T09:11:37.660Z"
+        },
+        {
+          "usd": 1000,
+          "inputAmount": "18.070853095",
+          "usdc": "1031.26471",
+          "slot": 477721797,
+          "quotedAt": "2026-12-05T09:11:37.708Z"
+        }
+      ],
+      "venue": "SOL / USDC · Raydium AMM"
+    }
+  ]
+}

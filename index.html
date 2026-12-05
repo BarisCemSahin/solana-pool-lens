@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Solana Pool Lens</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Solana Pool Lens</h1>
+      <p>Compare native USDC amounts with provider valuations for Solana pools.</p>
+    </header>
+    <section class="controls" aria-label="Snapshot selection">
+      <div>
+        <label for="token">Token mint</label>
+        <select id="token" disabled></select>
+      </div>
+      <span id="snapshot"></span>
+    </section>
+    <p id="status" role="status">Loading snapshots…</p>
+    <div id="results" hidden>
+      <dl class="summary">
+        <div><dt>Native USDC in matched pools</dt><dd id="usdc"></dd><small id="usdc-coverage"></small></div>
+      </dl>
+      <p class="valuation-note">These are pooled token amounts. USD valuations price both tokens in each pool and can be far larger than the USDC held.</p>
+      <section class="pool-section quote-section" aria-labelledby="quote-title">
+        <h2 id="quote-title">Sale estimate</h2>
+        <form id="quote-form" class="controls">
+          <div>
+            <label for="quote-pool">Sell into a pool</label>
+            <select id="quote-pool"></select>
+          </div>
+          <button type="submit" id="quote-button">Estimate $100 and $1,000</button>
+        </form>
+        <p id="quote-status" role="status" hidden></p>
+        <dl id="quote-results" class="quote-grid" aria-live="polite" hidden></dl>
+        <p class="quote-help">Read-only Jupiter quotes. The input amount uses GeckoTerminal’s USD reference price. Output includes quoted swap fees. Solana network fees are excluded.</p>
+      </section>
+      <details class="valuation-details">
+        <summary>Raw provider valuation</summary>
+        <dl>
+          <div><dt>Reported valuation across both tokens</dt><dd id="total"></dd></div>
+          <div><dt>Largest share of reported valuation</dt><dd id="largest"></dd><small id="coverage"></small></div>
+        </dl>
+      </details>
+      <section class="pool-section" aria-labelledby="pool-title">
+        <h2 id="pool-title">Sampled pools</h2>
+        <p class="pool-attribution"><a id="attribution"></a></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Pool data">
+          <table>
+            <thead><tr><th scope="col">Pool</th><th scope="col">DEX</th><th scope="col">Age at capture</th><th scope="col">Native USDC</th><th scope="col">Provider USD valuation</th><th scope="col">Share of valuation</th></tr></thead>
+            <tbody id="pools"></tbody>
+          </table>
+        </div>
+        <p id="empty" hidden>No pools in this response matched the selected mint.</p>
+      </section>
+      <footer>
+        <p>Shares use the first page of reported reserves across both sides of each pair. A large dollar reserve can be driven by the other token’s price. The USDC column shows native USDC units reported separately for matched pools. Neither measure estimates executable trade depth.</p>
+        <a id="source">Snapshot endpoint</a>
+        <a id="comparison-source" hidden>DEX Screener USDC data</a>
+        <a href="demo/Solana-Pool-Lens-CoinGecko-Demo.mp4">Watch the 90-second demo</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
