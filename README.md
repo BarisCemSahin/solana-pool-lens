@@ -14,9 +14,11 @@
 
 ## How live data works
 
-The authenticated [CoinGecko API](https://www.coingecko.com/en/api/) capture in `data/coingecko.json` fixes the USDC, INUX and SOL pool addresses for the December 5 comparison. The browser requests those same addresses from [GeckoTerminal](https://www.geckoterminal.com/) and fetches native USDC balances from [DEX Screener](https://dexscreener.com/). A new mint has no historical baseline.
+The authenticated [CoinGecko API](https://www.coingecko.com/en/api/) capture in `data/coingecko.json` fixes the USDC, INUX and SOL pool addresses for the December 5 comparison. For those addresses, [GitHub Actions](https://github.com/BarisCemSahin/solana-pool-lens/actions/workflows/pools.yml) calls the [CoinGecko multi-pool endpoint](https://docs.coingecko.com/demo/reference/pools-addresses) with `include_composition=true`. It verifies the address and both mints against the baseline before publishing [USD reserves and native USDC balances](https://raw.githubusercontent.com/BarisCemSahin/solana-pool-lens/refs/heads/codex/pool-data/latest.json) on a separate data branch. December 5 balances came from DEX Screener, so provider differences can affect the comparison.
 
-The page refreshes every 90 seconds while visible. UTC times record successful fetches. Provider caches and update times can differ. Only addresses with a balance on both dates enter the percentage change. A missing balance appears as a dash. If GeckoTerminal fails, the page labels the last successful measurement or saved snapshot. If DEX Screener fails, current valuations remain available. Open **Raw provider valuation** for timestamps and source links.
+The collection window runs through December 22, 2026 in Istanbul. Runs are scheduled every 15 minutes and may be delayed. A missing or invalid group, or one older than 45 minutes, falls back to [GeckoTerminal](https://www.geckoterminal.com/) and [DEX Screener](https://dexscreener.com/). Custom mint lookups use these two services and have no historical baseline. The video shows this fallback path before the scheduled feed was added.
+
+The page checks for new data every 90 seconds while visible. UTC times record successful fetches. Provider caches and update times can differ. Only addresses with a balance on both dates enter the percentage change. A missing balance appears as a dash. If GeckoTerminal fails, the page labels the last successful measurement or saved snapshot. If DEX Screener fails, current valuations remain available. Open **Raw provider valuation** for timestamps and source links.
 
 ## Run locally
 
@@ -54,6 +56,8 @@ node --env-file=.env capture.mjs --require-coingecko EPjFWdd5AufqSSqeM2qN1xzybap
 The verification flag requires a key and at least one matching pool per requested mint. A successful run writes the snapshot labelled **CoinGecko API**. Open `/?snapshot=local` on the running demo to see it.
 
 ### How CoinGecko API is used
+
+The scheduled collector uses the repository secret `COINGECKO_DEMO_API_KEY`. The browser reads only the timestamped JSON. See [feed.mjs](feed.mjs) for the validation and [.github/workflows/pools.yml](.github/workflows/pools.yml) for the schedule. The original capture can be reproduced separately as described above.
 
 The collector uses [Top Pools by Token Address](https://docs.coingecko.com/demo/reference/top-pools-contract-address) to read pool addresses, creation times, and `reserve_in_usd`. A Demo key uses the CoinGecko Demo endpoint. An Analyst key uses the [CoinGecko Pro endpoint](https://docs.coingecko.com/reference/top-pools-contract-address). With neither key, the standard capture uses GeckoTerminal’s public endpoint, which supplied the earlier sample. The key stays in the collector’s HTTP request header. The browser and snapshot receive only the public pool fields.
 
