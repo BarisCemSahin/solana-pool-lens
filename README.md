@@ -2,7 +2,7 @@
 
 **How much native USDC sits behind a pool’s reported dollar value?** On December 5, 2026, CoinGecko reported about $9.99 billion across both assets of one GRAM / USDC pool. DEX Screener reported 35,052 USDC at that address. Neither number tells you what a sale will return.
 
-[Explore live pools](https://bariscemsahin.github.io/solana-pool-lens/) · [Reproduce the Dec 5 snapshot](https://bariscemsahin.github.io/solana-pool-lens/?snapshot=coingecko) · [Watch the original walkthrough](https://youtu.be/lKMos1fqurM)
+[Explore live pools](https://bariscemsahin.github.io/solana-pool-lens/) · [Reproduce the Dec 5 snapshot](https://bariscemsahin.github.io/solana-pool-lens/?snapshot=coingecko) · [Watch the live explorer demo (1:59)](https://youtu.be/O0nwgjUOFZU)
 
 ![Solana Pool Lens showing the GRAM pool, interactive logarithmic plot and matched balances](explorer.png)
 
@@ -65,7 +65,8 @@ The secondary [DEX Screener endpoint](https://docs.dexscreener.com/api/reference
 
 ### Demo media
 
-- [90-second demo](demo/Solana-Pool-Lens-CoinGecko-Demo.mp4) shows the authenticated CoinGecko snapshot and compares read-only Orca and Raydium quotes for the same SOL input. The quoted USDC comes from Jupiter and the USD input amount comes from a separate GeckoTerminal reference.
+- [Live explorer walkthrough](https://youtu.be/O0nwgjUOFZU) compares the December 5 snapshot with December 15 data, sorts pools by USDC and valuation, looks up a mint and replays same-slot Jupiter quotes.
+- [Original 90-second demo](demo/Solana-Pool-Lens-CoinGecko-Demo.mp4) shows the authenticated CoinGecko snapshot and compares read-only Orca and Raydium quotes for the same SOL input. The quoted USDC comes from Jupiter and the USD input amount comes from a separate GeckoTerminal reference.
 - [Live desktop explorer](explorer.png) and [mobile view](mobile.png) show the updated interface and the matched comparison.
 - [Orca sale estimates](demo/screenshots/03-sale-estimate.png) records a separate browser run showing the $100 and $1,000 reference sizes.
 - [Raydium sale estimates](demo/screenshots/04-raydium-estimate.png) shows the same reference sizes and SOL inputs from that run.
