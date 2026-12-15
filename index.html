@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111629">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23191a32'/%3E%3Cg fill='none' stroke-width='3'%3E%3Cellipse cx='17' cy='20' rx='8' ry='13' transform='rotate(35 17 20)' stroke='%23a79bff'/%3E%3Cellipse cx='23' cy='20' rx='8' ry='13' transform='rotate(35 23 20)' stroke='%235cefd1'/%3E%3C/g%3E%3C/svg%3E">
-  <title>Solana Pool Lens · Pool explorer</title>
-  <link rel="stylesheet" href="style.css?v=1215">
-  <script type="module" src="app.mjs?v=1216"></script>
+  <title>Solana Pool Lens · Two ways to rank a pool</title>
+  <meta name="description" content="Compare a Solana pool’s reported dollar value with its native USDC balance. Replay CoinGecko measurements and export a chart with sources.">
+  <meta property="og:title" content="Solana Pool Lens · Two ways to rank a pool">
+  <meta property="og:description" content="One pool ranked last by reported USD and first by native USDC. Explore 20 matched pools on Solana.">
+  <meta property="og:image" content="https://bariscemsahin.github.io/solana-pool-lens/finding.png">
+  <link rel="stylesheet" href="style.css?v=1216-rank">
+  <script type="module" src="app.mjs?v=1216-rank"></script>
 </head>
 <body>
   <header><nav aria-label="Main">
     <a href="./" class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#191a32"/><g fill="none" stroke-width="3"><ellipse cx="17" cy="20" rx="8" ry="13" transform="rotate(35 17 20)" stroke="#a79bff"/><ellipse cx="23" cy="20" rx="8" ry="13" transform="rotate(35 23 20)" stroke="#5cefd1"/></g></svg>Solana Pool Lens</a>
     <a href="#pool-title" class="navlink">Pools</a><a href="#quote-title" class="navlink">Sale estimate</a>
     <button id="about" class="plain">Methodology</button>
-    <a class="demo" href="https://youtu.be/O0nwgjUOFZU" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2L14 8L3 14Z"/></svg> Demo</a>
+    <a class="demo" href="https://youtu.be/pbHodkriu7Q" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2L14 8L3 14Z"/></svg> Demo</a>
   </nav></header>
   <main>
     <div class="bar">
@@ -27,42 +31,69 @@
         </form>
       </div>
       <div class="updates">
-        <button class="plain" id="history" hidden>View Dec 5</button>
+        <div class="switch dates" id="dates" role="group" aria-label="Measurement date in UTC" hidden>
+          <button id="history">Dec 5</button><button id="replay">Dec 15</button><button id="latest">Latest</button>
+        </div>
+        <button class="plain" id="save" hidden>Save baseline</button>
         <span id="state" data-mode="loading">Loading</span><time id="snapshot"></time>
         <button id="refresh" class="square" title="Refresh pool data" aria-label="Refresh pool data" disabled><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4v5h-5M16.8 9A7 7 0 1 0 16 14"/></svg></button>
       </div>
     </div>
     <p id="status" role="status" hidden></p>
+    <p id="personal" hidden></p>
     <section class="hero" aria-label="Pool comparison">
       <div id="spot">
-        <div class="eyebrow"><span class="shine"></span> Pool spotlight <a id="pool-link" target="_blank" rel="noopener"></a></div>
+        <div class="eyebrow"><span class="shine"></span> <span id="story">Pool spotlight</span> <a id="pool-link" target="_blank" rel="noopener"></a></div>
         <h1 id="pair">Solana pools</h1>
-        <div id="identity"></div>
+        <div class="identity-line"><span id="identity"></span><button hidden id="verify">Verify mints ↗</button></div>
         <dl class="metrics">
-          <div><dt>Reported valuation</dt><dd id="reserve">—</dd><small id="reserve-delta"></small></div>
-          <div><dt>Native USDC</dt><dd id="balance">—</dd><small id="balance-delta"></small></div>
+          <div><dt>Reported USD <b id="rank-usd" hidden></b></dt><dd id="reserve">—</dd><small id="reserve-delta"></small></div>
+          <div><dt>Native USDC <b id="rank-usdc" hidden></b></dt><dd id="balance">—</dd><small id="balance-delta"></small></div>
         </dl>
         <p id="explain">Loading the CoinGecko reference data…</p>
+        <div class="actions">
+          <button id="export" hidden><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Export finding</button>
+          <button id="share" hidden>Copy view link</button>
+        </div>
       </div>
       <div class="chart">
-        <div class="chart-head"><h2>Value vs. USDC</h2><span>Log scale</span></div>
-        <div class="axes"><div id="plot" role="group" aria-label="Select a pool. Horizontal axis native USDC, vertical axis reported valuation in USD."></div></div>
-        <div class="caption" id="plot-info"></div>
+        <div class="chart-head"><h2 id="chart-title">Pool rankings</h2>
+          <div class="switch" role="group" aria-label="Chart type">
+            <button id="to-rank" aria-pressed="true">Ranks</button>
+            <button id="to-plot" aria-pressed="false">Scatter</button>
+          </div>
+        </div>
+        <div id="rank-panel">
+          <div class="legends"><span>Reported USD</span><span>Native USDC</span></div>
+          <div id="slope" role="group" aria-label="Pool rankings. Select a labelled pool to highlight its two ranks."></div>
+          <div id="leaders"><button id="by-usd"></button><button id="by-usdc"></button></div>
+        </div>
+        <div id="scatter-panel" hidden>
+          <div class="axes"><div id="plot" role="group" aria-label="Select a pool. Horizontal axis native USDC, vertical axis reported valuation in USD."></div></div>
+          <div class="caption" id="plot-info"></div>
+        </div>
       </div>
     </section>
     <div id="results" hidden>
       <div class="ribbon">
         <div><span>Native USDC in matched pools</span><strong id="usdc"></strong></div>
         <div><span>USDC pairs matched</span><strong id="usdc-coverage"></strong></div>
-        <div><span id="cohort-title">Same pools vs. Dec 5</span><strong id="diff"></strong></div>
+        <div><span id="cohort-title">Same pools vs. Dec 5</span><strong id="diff"></strong><small id="delta-source" hidden>Dec 5 balances via DEX Screener</small></div>
         <div class="sourcebox"><a id="attribution" href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a><small id="provider"></small></div>
       </div>
+      <section class="panel evidence" id="evidence" hidden aria-labelledby="finding">
+        <div class="claim">
+          <h2 id="finding"></h2>
+          <p id="detail"></p>
+        </div>
+        <div id="trace" aria-label="Selected pool measurements"></div>
+      </section>
       <section class="panel table-panel">
         <div class="section-head">
           <h2 id="pool-title">Sampled pools <span id="count"></span></h2>
           <div class="tools">
             <input id="filter" type="search" aria-label="Filter pools" placeholder="Filter pool or DEX">
-            <button id="share" class="outline">Copy view link</button>
+            <button id="csv" class="outline" hidden>Ranks CSV ↓</button>
           </div>
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Pool data">
@@ -71,7 +102,7 @@
             <th scope="col"><button data-sort="reportedUsdc">Native USDC</button></th>
             <th scope="col"><button data-sort="reserveUsd">Reported USD</button></th>
             <th scope="col" id="delta-header"><button data-sort="delta">USDC Δ</button></th>
-            <th scope="col">Valuation share</th></tr></thead>
+            <th scope="col">All-pool USD share</th></tr></thead>
             <tbody id="pools"></tbody>
           </table>
         </div>
@@ -97,15 +128,35 @@
       <footer><span>Solana Pool Lens · Read-only analytics</span><a href="https://github.com/BarisCemSahin/solana-pool-lens">Source code ↗</a><a href="demo/Solana-Pool-Lens-CoinGecko-Demo.mp4">Original walkthrough ↗</a></footer>
     </div>
   </main>
+  <dialog id="verify-modal" aria-labelledby="check-title">
+    <form method="dialog"><button class="square" aria-label="Close verification">×</button></form>
+    <h2 id="check-title">Verify on Solana</h2>
+    <p id="verify-name"></p>
+    <dl id="addresses"></dl>
+    <p>Open an address in Solscan to inspect it. Tickers can repeat. Only the exact <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" target="_blank" rel="noopener">USDC mint listed by Circle</a> counts toward the balance.</p>
+    <a id="measurement" target="_blank" rel="noopener">View source data ↗</a>
+  </dialog>
+  <dialog id="download" aria-labelledby="export-title">
+    <form method="dialog"><button class="square" aria-label="Close export">×</button></form>
+    <h2 id="export-title">Export finding</h2>
+    <canvas id="card" width="1600" height="900" role="img" aria-label="Rank comparison with source and timestamp"></canvas>
+    <p id="export-info"></p>
+    <div class="tools"><button id="png">Download PNG</button><button id="copy-finding" class="outline">Copy text &amp; link</button></div>
+    <textarea id="copy-manually" aria-label="Finding text" readonly hidden></textarea>
+  </dialog>
   <dialog id="method"><form method="dialog"><button class="square" aria-label="Close">×</button></form>
     <h2>How to read the lens</h2>
     <h3>Two measurements, one pool</h3>
     <p>Reported USD values both tokens using provider prices. Native USDC counts only units of the official Solana USDC mint reported by the listed source. An expensive or thinly traded token can dominate the valuation. Both measurements leave execution price uncertain.</p>
+    <h3>How ranks work</h3>
+    <p>We rank the same set of unique pool addresses twice, highest value first. Both measurements must be present. Zero counts, an unknown value does not. Equal values share a rank. The top-five overlap counts addresses present in both lists. A tie across fifth place suppresses this statistic. Ranks cover only the matched sample, even when you filter the table.</p>
+    <p>The lines connect two rankings at one moment. They do not track a price over time. Pool tickers are provider labels. Anyone can reuse a ticker. Check the pool and token addresses before attributing it to a project.</p>
     <h3>What changes over time?</h3>
+    <p>Dec 15 replays the CoinGecko measurement at 21:34 UTC on December 15, 2026. Choose Latest for a fresh check. A custom mint can use a baseline you explicitly save on this browser. Only the mint, addresses, timestamps and measurements are saved. Later checks compare shared addresses. Forget baseline removes the local copy. A shared link does not include it.</p>
     <p>Tracked groups come from CoinGecko’s first page of pools on Dec 5, 2026. CoinGecko’s multi-pool API supplies both the valuation and the token balances for those addresses. The Dec 5 reference uses DEX Screener for balances. Differences can reflect provider methodology. The change compares only pools with balances on both dates. Missing measurements are excluded. A dash indicates no comparable value.</p>
     <p>The page checks for updates every 90 seconds while visible. CoinGecko runs are scheduled about every 15 minutes through Dec 22, 2026 (Istanbul). If data is missing or over 45 minutes old, the app requests GeckoTerminal valuations and DEX Screener balances. Custom mints use that same alternative on the first page of pools. Times indicate successful fetches in UTC. Providers can cache data and update at different times.</p>
     <h3>Reading the plot</h3>
-    <p>Each dot is a pool with two positive measurements. Farther right means more USDC. Higher means a larger reported USD value. Both axes are logarithmic. Select any point or table row to inspect it. Tickers can repeat, so check the pool address.</p>
+    <p>Each dot is a pool with two positive measurements. Farther right means more USDC. Higher means a larger reported USD value. Both axes are logarithmic. Select any point or table row to inspect it.</p>
     <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · <a href="https://dexscreener.com/">DEX Screener</a>
   </dialog>
 </body>

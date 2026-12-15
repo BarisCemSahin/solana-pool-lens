@@ -51,6 +51,12 @@ background:radial-gradient(ellipse at 15% -40%,#49388e99,transparent 58%),radial
 #pool-link {margin-left:auto;color:#c6c8df;text-transform:none;letter-spacing:.2px;font:12px var(--mono)}
 h1 {font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-1.8px;line-height:1.15;margin:15px 0 5px;overflow-wrap:anywhere}
 #identity {font-size:12px;font-weight:550;letter-spacing:.45px;color:#c2c6de}
+.identity-line {display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap}
+#verify {color:#c3baff;font-size:12px}
+#verify:hover {text-decoration:underline;color:white}
+#addresses dt {font-weight:600;font-size:13px;color:var(--muted)}
+#addresses dd {font:13px var(--mono);overflow-wrap:anywhere;margin:4px 0 14px}
+#measurement {font-size:14px;font-weight:600}
 .metrics {display:grid;grid-template-columns:1fr 1fr;margin:22px 0 20px;gap:15px}
 .metrics>div+div {border-left:1px solid #ffffff25;padding-left:clamp(16px,2vw,28px)}
 .metrics dt {color:#ced0e6;font-size:13px}
@@ -87,6 +93,7 @@ h1 {font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-1.8px;line-height:1.15;
 .ribbon strong {font-size:23px;font-weight:650;letter-spacing:-.65px}
 .sourcebox {font-size:13px;gap:4px}
 .sourcebox a {font-weight:650}
+#delta-source {font-size:11px;color:var(--muted)}
 .panel {background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 5px #14204004}
 .section-head {padding:20px 24px}
 h2 {font-size:21px;letter-spacing:-.65px;font-weight:680;scroll-margin-top:30px}
@@ -204,8 +211,124 @@ dialog::backdrop {background:#10152988}
   footer span {width:100%}
 }
 @media(max-width:370px){.demo svg {display:none}.brand svg{display:none}.metrics>div+div{padding-left:8px}.ribbon strong{font-size:16px}}
-#history {font:600 13px "Segoe UI",sans-serif;color:#5041bf;margin-right:10px}
-#history:hover {text-decoration:underline}
+.switch {display:inline-flex;align-items:center;padding:3px;border-radius:9px;font:600 12px "Segoe UI",sans-serif;background:#ffffff12}
+.switch button {padding:6px 12px;border-radius:6px;color:#ced2ed;line-height:1.3}
+.switch button[aria-pressed=true] {background:#eff0ff;color:#201d46;box-shadow:0 1px 3px #08092033}
+.switch button:disabled {cursor:default;opacity:.45}
+.dates {background:#e6e7f2}
+.dates button {color:#505771}
+.dates button[aria-pressed=true] {background:white;color:var(--accent);box-shadow:0 1px 4px #08092020}
+.dates button:hover,#save {color:var(--accent)}
+#personal {color:var(--muted);font-size:13px;margin:-5px 0 12px}
+#spot {display:flex;flex-direction:column;align-items:flex-start;padding:27px 32px}
+.eyebrow {width:100%}
+.metrics {width:100%;margin:19px 0 15px}
+.metrics dt b {background:#b5abff29;border-radius:5px;color:#d0c7ff;padding:2px 6px;margin-left:5px;font-size:12px}
+.metrics div+div dt b {background:#54e7bf1f;color:var(--mint)}
+.metrics dd {margin-top:4px}
+.actions {display:flex;align-items:center;gap:20px;padding-top:22px;margin-top:auto;font-size:13px;width:100%}
+#export,#png {display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:8px;background:var(--mint);color:#0d2931;font-weight:680}
+#share {color:#dedffb}
+#share:hover {color:white;text-decoration:underline}
+#export:hover {background:#90f8df}
+#rank-panel,#scatter-panel {flex:1;display:flex;flex-direction:column}
+.legends {display:flex;justify-content:space-between;font-size:12px;color:#c4c9e2;padding:13px 0 0}
+#slope {--side:24%;position:relative;margin:19px 0;flex:1;min-height:193px}
+#slope svg {position:absolute;top:0;left:var(--side);width:calc(100% - var(--side)*2);height:100%;overflow:visible}
+#slope path {fill:none;stroke:#afa1ff70;stroke-width:1.65;vector-effect:non-scaling-stroke;cursor:pointer}
+#slope path:hover {stroke:#cec3ff;stroke-width:4}
+#slope path.selected {stroke:var(--mint);stroke-width:3.7;filter:drop-shadow(0 0 5px #45efcc45)}
+.rank-label {position:absolute;width:var(--side);display:flex;gap:8px;align-items:center;transform:translateY(-50%);font:600 12px "Segoe UI",sans-serif;color:#c7cde6;height:25px}
+.rank-label span,#leaders b {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-label.usd {left:0;padding-right:13px}
+.rank-label.usdc {right:0;padding-left:13px;flex-direction:row-reverse}
+.rank-label b {font:600 12px var(--mono);color:#beb3ff}
+.rank-label.usd b {margin-left:auto}
+.rank-label.usdc b {margin-right:auto}
+.rank-label:before {content:"";width:6px;height:6px;position:absolute;top:50%;transform:translateY(-50%);right:-3px;border-radius:50%;background:#9990df}
+.rank-label.usdc:before {right:auto;left:-3px}
+.rank-label.picked,.rank-label.picked b,.rank-label:hover {color:var(--mint);font-weight:750}
+.rank-label.picked:before {background:var(--mint);box-shadow:0 0 0 4px #5cefc928,0 0 12px #5cefc99e;transform:translateY(-50%) scale(1.55)}
+#leaders {display:flex;gap:10px;justify-content:center;padding-top:4px}
+#leaders button {max-width:49%;padding:6px 12px;display:flex;gap:7px;align-items:center;border:1px solid #ffffff30;border-radius:20px;font-size:12px;color:#efeaff}
+#leaders span {font-weight:400;color:#c6c9e5;white-space:nowrap}
+#leaders button[aria-pressed=true],#leaders button:hover {border-color:#5fddbd77;color:var(--mint);background:#54e7bf0c}
+.rank-no {display:inline-block;color:#6655c5;font-weight:600;margin-right:10px;font-size:11px}
+.evidence {margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;gap:16px}
+.claim {max-width:51%}
+.claim h2 {font-size:18px}
+.claim p {color:var(--muted);font-size:13px;margin-top:4px}
+#trace {display:flex;align-items:stretch}
+#trace>div {padding:0 clamp(12px,1.5vw,24px);border-left:1px solid var(--line);display:flex;flex-direction:column;font-size:13px}
+#trace>div:last-child {padding-right:0}
+#trace b {font-weight:650;color:var(--accent);font-size:12px}
+#trace strong {color:#086854;font-weight:650}
+#trace small {font-size:11px;color:var(--muted)}
+#download {width:min(770px,94vw)}
+#card {display:block;width:100%;border-radius:13px;margin-top:18px}
+#download .tools {flex-wrap:wrap}
+#png {background:var(--accent);color:white;font-size:14px}
+#copy-manually {margin-top:12px;width:100%;height:90px}
+#download p {font-size:13px}
 .updates {flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:760px){.updates {width:100%}#history {margin-right:auto}}
-@media(max-width:475px){.updates:has(#state:not([data-mode=live])) time {order:4;width:100%;text-align:right}}
+@media(max-width:1060px){
+ .updates {gap:9px}
+ #spot {padding:24px}
+ .chart {padding:0 24px}
+ .bar {row-gap:10px}
+ .rank-label {font-size:11px;gap:4px}
+ #slope {--side:26%}
+ #leaders button {padding:6px 8px;font-size:11px}
+}
+@media(max-width:930px){
+ .bar,.updates {justify-content:space-between}
+ .updates {margin-left:auto}
+ .updates time {font-size:11px}
+ .evidence {align-items:stretch;flex-direction:column}
+ .claim {max-width:100%}
+ #trace {justify-content:flex-start}
+ #trace>div {flex:1}
+ #trace>div:first-child {border:0;padding-left:0}
+}
+@media(max-width:780px){
+ .updates {width:100%;margin:0;justify-content:flex-end}
+ #dates,#save {margin-right:auto}
+ .chart {padding:16px 0 20px}
+ #spot {padding:20px}
+ .actions {padding-top:16px}
+ #slope {--side:23%;min-height:183px}
+ .evidence {padding:15px}
+}
+@media(max-width:570px){
+ .updates {gap:7px}
+ .updates time {order:4;width:100%;text-align:right;margin-top:-3px}
+ .switch button {padding:6px 9px}
+ #spot {padding:18px 16px}
+ #slope {--side:29%}
+ #leaders button {padding:5px 8px}
+ .chart-head h2 {font-size:15px}
+ .rank-label {gap:3px;font-size:11px}
+ .rank-label b {font-size:10px}
+ .rank-label.usd {padding-right:9px}
+ .rank-label.usdc {padding-left:9px}
+ .metrics dd {font-size:clamp(20px,6.3vw,29px)}
+ .metrics dt {font-size:12px}
+ .metrics dt b {font-size:11px;margin-left:0;padding:1px 4px}
+ .metrics {gap:6px}
+ .actions {gap:15px;font-size:12px}
+ #export {padding:9px 11px}
+ #trace>div {font-size:12px;padding:0 8px}
+ #trace small {font-size:10px}
+ .claim h2 {font-size:17px}
+ .rank-no {font-size:10px;margin-right:5px}
+ #download {padding:16px}
+ #download .tools {gap:10px}
+}
+@media(max-width:374px){
+ .switch button {padding:5px;font-size:11px}
+ .updates {gap:5px}
+ .metrics dt {font-size:11px}
+ #leaders {gap:4px}
+ #leaders button {padding:5px;font-size:10px}
+ #trace>div {font-size:11px}
+}
