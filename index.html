@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23191a32'/%3E%3Cg fill='none' stroke-width='3'%3E%3Cellipse cx='17' cy='20' rx='8' ry='13' transform='rotate(35 17 20)' stroke='%23a79bff'/%3E%3Cellipse cx='23' cy='20' rx='8' ry='13' transform='rotate(35 23 20)' stroke='%235cefd1'/%3E%3C/g%3E%3C/svg%3E">
   <title>Solana Pool Lens · Pool explorer</title>
   <link rel="stylesheet" href="style.css?v=1215">
-  <script type="module" src="app.mjs?v=1215"></script>
+  <script type="module" src="app.mjs?v=1216"></script>
 </head>
 <body>
   <header><nav aria-label="Main">
@@ -100,10 +100,10 @@
   <dialog id="method"><form method="dialog"><button class="square" aria-label="Close">×</button></form>
     <h2>How to read the lens</h2>
     <h3>Two measurements, one pool</h3>
-    <p>Reported USD values both tokens using provider prices. Native USDC counts only units of the official Solana USDC mint reported by DEX Screener. An expensive or thinly traded token can dominate the valuation. Both measurements leave execution price uncertain.</p>
+    <p>Reported USD values both tokens using provider prices. Native USDC counts only units of the official Solana USDC mint reported by the listed source. An expensive or thinly traded token can dominate the valuation. Both measurements leave execution price uncertain.</p>
     <h3>What changes over time?</h3>
-    <p>Tracked groups come from CoinGecko’s first page of pools on Dec 5, 2026. We request those exact pool addresses from GeckoTerminal and check both token mints against DEX Screener. The change compares only pools with balances on both dates. Missing measurements are excluded. A dash indicates no comparable value.</p>
-    <p>Mint lookups use the first page of current pools. Live mode refreshes every 90 seconds while visible. Times indicate successful fetches in UTC. Providers can cache data and update at different times.</p>
+    <p>Tracked groups come from CoinGecko’s first page of pools on Dec 5, 2026. CoinGecko’s multi-pool API supplies both the valuation and the token balances for those addresses. The Dec 5 reference uses DEX Screener for balances. Differences can reflect provider methodology. The change compares only pools with balances on both dates. Missing measurements are excluded. A dash indicates no comparable value.</p>
+    <p>The page checks for updates every 90 seconds while visible. CoinGecko runs are scheduled about every 15 minutes through Dec 22, 2026 (Istanbul). If data is missing or over 45 minutes old, the app requests GeckoTerminal valuations and DEX Screener balances. Custom mints use that same alternative on the first page of pools. Times indicate successful fetches in UTC. Providers can cache data and update at different times.</p>
     <h3>Reading the plot</h3>
     <p>Each dot is a pool with two positive measurements. Farther right means more USDC. Higher means a larger reported USD value. Both axes are logarithmic. Select any point or table row to inspect it. Tickers can repeat, so check the pool address.</p>
     <a href="https://www.coingecko.com/en/api/">Powered by CoinGecko API</a> · <a href="https://www.geckoterminal.com/">GeckoTerminal</a> · <a href="https://dexscreener.com/">DEX Screener</a>
