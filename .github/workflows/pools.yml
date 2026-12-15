@@ -1,0 +1,66 @@
+name: CoinGecko pool refresh
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pools.yml']
+  schedule:
+    - cron: '8,23,38,53 * 15-22 12 *'
+
+permissions:
+  contents: write
+concurrency: coingecko-pool-data
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'BarisCemSahin/solana-pool-lens'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: End collection at midnight after Dec 22 in Istanbul
+        id: window
+        run: |
+          if [[ $(date -u +%s) -lt $(date -u -d '2026-12-22 21:00 UTC' +%s) ]]; then
+            echo "open=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.window.outputs.open == 'yes'
+      - name: Read fixed Solana pools from CoinGecko
+        if: steps.window.outputs.open == 'yes'
+        env:
+          COINGECKO_DEMO_API_KEY: ${{ secrets.COINGECKO_DEMO_API_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from 'node:fs/promises';
+          import { collect, decode } from './feed.mjs';
+          const {tokens} = JSON.parse(await readFile('data/coingecko.json'));
+          const output = {};
+          for (const group of tokens) {
+            try {
+              const entry = await collect(group, process.env.COINGECKO_DEMO_API_KEY);
+              if (!decode(group,entry)) throw new Error('Incomplete group');
+              output[group.mint] = entry;
+              console.log(Object.keys(entry.values).length, 'verified pools', entry.observedAt);
+            } catch {
+              console.warn('::warning::Group unavailable. Using the public fallback for this mint.');
+            }
+          }
+          if (!Object.keys(output).length) throw new Error('No usable pool data');
+          await writeFile('latest.json',JSON.stringify(output)+'\n');
+          NODE
+      - name: Publish only the validated JSON on the data branch
+        if: steps.window.outputs.open == 'yes'
+        run: |
+          ref=refs/heads/codex/pool-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --depth=1 origin "$ref"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          blob=$(git hash-object -w latest.json)
+          tree=$(printf "100644 blob %s\tlatest.json\n" "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh CoinGecko pool measurements')
+          git push origin "$commit:$ref"
