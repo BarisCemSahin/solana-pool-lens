@@ -1,3 +1,4 @@
+import { scheduled } from './feed.mjs';
 import { fetchPools, comparePools, change, logAxis, UPDATE_MS, NATIVE_USDC, SOLANA_MINT } from './live.mjs';
 import { comparisonPools, QUOTE_LIFETIME_MS, salePoolForRecord } from './sale-quote.mjs';
 
@@ -159,7 +160,7 @@ function choose(address) {
   }
   let note = 'The valuation prices both tokens. Trade size and price impact determine what a sale can return.';
   if (!p.hasUsdc) note = 'This pool has no native USDC side. A dollar valuation alone cannot tell you how much USDC a sale would return.';
-  else if (p.reportedUsdc == null) note = 'DEX Screener did not return a matching USDC balance for this pool. Its balance is unknown.';
+  else if (p.reportedUsdc == null) note = 'The provider did not return a matching USDC balance for this pool. Its balance is unknown.';
   else if (p.reserveUsd > 0 && p.reportedUsdc > 0) {
     const per = p.reserveUsd / p.reportedUsdc;
     note = 'For every 1 USDC in the pool, the provider reports ' + dollars(per) + ' across both assets. That ratio does not measure trade depth.';
@@ -270,14 +271,14 @@ function render(token, baseline, mode) {
   const live=mode==='live';
   const tracked=archive.tokens.find(item=>item.mint===token.mint);
   const count=data.pools.length;
-  const pairs=data.pools.filter(p=>p.hasUsdc).length;
+  const pairs=(baseline?.records ?? token.records).filter(r=>[r.relationships?.base_token?.data?.id,r.relationships?.quote_token?.data?.id].includes('solana_'+NATIVE_USDC)).length;
   const date=dateLabel(token.observedAt);
   $('history').hidden=!tracked;
   text('history',mode==='archive'?'Go live':snapshotName==='coingecko'?'View Dec 5':'View snapshot');
   $('snapshot').dateTime = token.observedAt;
   $('snapshot').title = date;
   text('snapshot',live ? utcTime.format(Date.parse(token.observedAt))+' UTC' : date);
-  setState(mode,live?'Live': mode==='stale'?'Last fetch':'Snapshot');
+  setState(mode,live?(token.direct?'CoinGecko API':'Live'): mode==='stale'?'Last fetch':'Snapshot');
   text('usdc',qty(data.usdcTotal));
   text('usdc-coverage',data.usdcPoolCount+' / '+pairs);
   const historical=data.history.size>0;
@@ -289,15 +290,16 @@ function render(token, baseline, mode) {
   text('largest',data.dominantShare == null ? '—' : percent.format(data.dominantShare));
   text('coverage',data.validPoolCount+' of '+(tracked?.records.length ?? count)+' pools valued · Missing balances shown as —');
   text('method-note',(baseline ? 'Fixed CoinGecko pool list from '+dateLabel(baseline.observedAt)+'. ' : '')+
-    'Pool data fetched '+date+'. '+ (token.comparison ? 'DEX Screener fetched '+dateLabel(token.comparison.observedAt)+'. ' : '')+
+    'Pool data fetched '+date+'. '+ (token.direct ? 'CoinGecko supplied both measurements. Dec 5 USDC balances came from DEX Screener. ' : token.comparison ? 'DEX Screener fetched '+dateLabel(token.comparison.observedAt)+'. ' : '')+
     'Share is the fraction of all available reported valuations in this sample.');
   $('source').href=token.url;
   $('comparison-source').hidden=!token.comparison;
   if (token.comparison) $('comparison-source').href=token.comparison.url;
+  text('comparison-source',token.direct?'CoinGecko endpoint ↗':'DEX Screener ↗');
   const usedCG=Boolean(baseline) || token.url.includes('coingecko.com/');
   text('attribution', usedCG ? 'Powered by CoinGecko API' : 'Powered by GeckoTerminal');
   $('attribution').href=usedCG?'https://www.coingecko.com/en/api/':'https://www.geckoterminal.com/';
-  text('provider', (token.url.includes('geckoterminal.com') ? 'GeckoTerminal' : 'CoinGecko') + (token.comparison?' + DEX Screener':''));
+  text('provider', token.direct ? 'Pool composition · ~15 min' : (token.url.includes('geckoterminal.com') ? 'GeckoTerminal' : 'CoinGecko') + (token.comparison?' + DEX Screener':''));
   if (!historical && sortKey==='delta') sortKey='reportedUsdc';
   $('results').hidden=false;
   plot();
@@ -333,7 +335,7 @@ async function load(mint, refresh=false) {
     let token=tracked, mode='archive', warning='';
     if (auto) {
       try {
-        token=await fetchPools(mint,baseline,request.signal);
+        token=await scheduled(baseline,request.signal) ?? await fetchPools(mint,baseline,request.signal);
         mode='live';
       } catch (error) {
         if (request.signal.aborted) return;
