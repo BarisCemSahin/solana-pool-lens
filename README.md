@@ -1,22 +1,39 @@
 # Solana Pool Lens
 
-Solana Pool Lens compares the dollar-denominated reserve reported for a pool with its reported native USDC balance. It contrasts a multi-pool USDC snapshot with a mint for which the source returned one pool. It groups by Solana mint and deduplicates pool addresses. Usage needs neither a wallet nor a deposit.
+**How much native USDC sits behind a pool’s reported dollar value?** On December 5, 2026, CoinGecko reported about $9.99 billion across both assets of one GRAM / USDC pool. DEX Screener reported 35,052 USDC at that address. Neither number tells you what a sale will return.
 
-[Open the public demo](https://bariscemsahin.github.io/solana-pool-lens/) to explore the CoinGecko snapshot and replay the recorded Orca and Raydium quotes. The local server can request fresh quotes.
+[Explore live pools](https://bariscemsahin.github.io/solana-pool-lens/) · [Reproduce the Dec 5 snapshot](https://bariscemsahin.github.io/solana-pool-lens/?snapshot=coingecko) · [Watch the original walkthrough](https://youtu.be/lKMos1fqurM)
 
-## Run the prototype
+![Solana Pool Lens showing the GRAM pool, interactive logarithmic plot and matched balances](explorer.png)
 
-From this folder, start a local server and open `http://127.0.0.1:8765/`.
+## Try it
+
+1. Select GRAM or another pool in the chart or table. **View Dec 5** shows the original CoinGecko measurement for that address. **Go live** fetches the latest available data.
+2. Switch from USDC to INUX to see a long-tail sample with no native USDC side. Paste a different Solana mint to inspect its current first page of pools. Use **Copy view link** to share a particular pool.
+3. Scroll to **Sale estimate** to compare recorded SOL / USDC quotes at the same slot. No wallet, deposit or signature is needed.
+
+## How live data works
+
+The authenticated [CoinGecko API](https://www.coingecko.com/en/api/) capture in `data/coingecko.json` fixes the USDC, INUX and SOL pool addresses for the December 5 comparison. The browser requests those same addresses from [GeckoTerminal](https://www.geckoterminal.com/) and fetches native USDC balances from [DEX Screener](https://dexscreener.com/). A new mint has no historical baseline.
+
+The page refreshes every 90 seconds while visible. UTC times record successful fetches. Provider caches and update times can differ. Only addresses with a balance on both dates enter the percentage change. A missing balance appears as a dash. If GeckoTerminal fails, the page labels the last successful measurement or saved snapshot. If DEX Screener fails, current valuations remain available. Open **Raw provider valuation** for timestamps and source links.
+
+## Run locally
+
+Use Node.js 22 or newer. No dependencies or keys are required for the explorer.
 
 ```sh
+node --test
 node serve.mjs
 ```
 
-The default view uses a fixed Solana snapshot fetched from the authenticated CoinGecko Demo API on December 5, 2026. It shows native USDC, wrapped SOL, and a long-tail mint. The independently reported USDC balances come from DEX Screener. Browsing the snapshot makes no live API requests. Open `/?snapshot=sample` to replay the earlier GeckoTerminal snapshot shown in the demo video.
+Open `http://127.0.0.1:8765/`. Use `/?snapshot=coingecko` to start with the authenticated December 5 snapshot, `/?snapshot=sample` for the earlier GeckoTerminal capture or `/?quotes=recorded` to replay the hosted quote examples.
 
 ## Estimate a sale
 
-Choose a pool and request both quotes. The three SOL/USDC examples cover Orca Whirlpool, Raydium CLMM, and Raydium AMM. The menu also includes supported native-USDC pools in the selected snapshot. GeckoTerminal’s token price translates $100 and $1,000 into input units, using the mint precision from Solana RPC. A Jupiter quote is displayed only when its entire route goes through the selected pool, the mints and input size match the request, and any reported pool slot is within the checked slot range. The router can return another pool even when the DEX is filtered, so an exact pool can show no verified quote. The output is an estimate at quote time, excluding network fees. The UI shows that time and expires the estimates after 30 seconds.
+The public demo replays recorded Orca and Raydium quotes from December 5, 2026 at Solana slot 477721797. This example is independent of the pool selected in the explorer.
+
+**On the local server**, choose a pool and request both quotes. The three SOL/USDC examples cover Orca Whirlpool, Raydium CLMM, and Raydium AMM. The menu also includes supported native-USDC pools in the selected snapshot. GeckoTerminal’s token price translates $100 and $1,000 into input units, using the mint precision from Solana RPC. A Jupiter quote is displayed only when its entire route goes through the selected pool, the mints and input size match the request, and any reported pool slot is within the checked slot range. The router can return another pool even when the DEX is filtered, so an exact pool can show no verified quote. The output is an estimate at quote time, excluding network fees. The UI shows that time and expires the estimates after 30 seconds.
 
 The endpoint reads public prices and mint info and fetches quotes. It never requests a transaction, wallet address, or signature. If Jupiter requires a key, set `JUPITER_API_KEY` in the server environment or start it with `node --env-file=.env serve.mjs`. The key stays on the local server.
 
@@ -38,7 +55,7 @@ The verification flag requires a key and at least one matching pool per requeste
 
 ### How CoinGecko API is used
 
-The collector uses [Top Pools by Token Address](https://docs.coingecko.com/demo/reference/top-pools-contract-address) to read pool addresses, creation times, and `reserve_in_usd`. A Demo key uses the CoinGecko Demo endpoint. An Analyst key uses the [CoinGecko Pro endpoint](https://docs.coingecko.com/reference/top-pools-contract-address). With neither key, the standard capture uses GeckoTerminal’s public endpoint, which also supplied the bundled snapshots. The key stays in the collector’s HTTP request header. The browser and snapshot receive only the public pool fields.
+The collector uses [Top Pools by Token Address](https://docs.coingecko.com/demo/reference/top-pools-contract-address) to read pool addresses, creation times, and `reserve_in_usd`. A Demo key uses the CoinGecko Demo endpoint. An Analyst key uses the [CoinGecko Pro endpoint](https://docs.coingecko.com/reference/top-pools-contract-address). With neither key, the standard capture uses GeckoTerminal’s public endpoint, which supplied the earlier sample. The key stays in the collector’s HTTP request header. The browser and snapshot receive only the public pool fields.
 
 ### How Solana is used
 
@@ -49,8 +66,7 @@ The secondary [DEX Screener endpoint](https://docs.dexscreener.com/api/reference
 ### Demo media
 
 - [90-second demo](demo/Solana-Pool-Lens-CoinGecko-Demo.mp4) shows the authenticated CoinGecko snapshot and compares read-only Orca and Raydium quotes for the same SOL input. The quoted USDC comes from Jupiter and the USD input amount comes from a separate GeckoTerminal reference.
-- [Native USDC and pool coverage](demo/screenshots/01-native-usdc.png) shows the authenticated CoinGecko multi-pool sample.
-- [One long-tail pool](demo/screenshots/02-long-tail-pool.png) shows the reported reserve and whether the sample has a native USDC pair.
+- [Live desktop explorer](explorer.png) and [mobile view](mobile.png) show the updated interface and the matched comparison.
 - [Orca sale estimates](demo/screenshots/03-sale-estimate.png) records a separate browser run showing the $100 and $1,000 reference sizes.
 - [Raydium sale estimates](demo/screenshots/04-raydium-estimate.png) shows the same reference sizes and SOL inputs from that run.
 

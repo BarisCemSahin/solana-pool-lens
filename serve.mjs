@@ -6,6 +6,7 @@ const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/style.css', ['style.css', 'text/css']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],
+  ['/live.mjs', ['live.mjs', 'text/javascript']],
   ['/liquidity.mjs', ['liquidity.mjs', 'text/javascript']],
   ['/sale-quote.mjs', ['sale-quote.mjs', 'text/javascript']],
   ['/data/coingecko.json', ['data/coingecko.json', 'application/json']],
